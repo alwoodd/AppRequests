@@ -1,0 +1,24 @@
+const STATUS_COLUMN_NAME = "Status";
+const DEFAULT_STATUS_VALUE = "Pending";
+
+/**
+ * When the related form is submitted and adds a row:
+ *   -Set its STATUS_COLUMN_NAME to DEFAULT_STATUS_VALUE.
+ */
+function onRequestFormAddRow(event) {
+  const spreadSheet = event.source;
+  const currentSheet = spreadSheet.getActiveSheet();
+  const headingRange = currentSheet.getRange(1, 1, 1, currentSheet.getLastColumn());
+  const headingColumnValues = headingRange.getValues()[0];
+
+  const statusColumnIndex = headingColumnValues.indexOf(STATUS_COLUMN_NAME);
+  if (statusColumnIndex != -1) {
+    const currentCellRange = event.range;
+    const currentRowNumber = currentCellRange.getRow();
+    const cellToEdit = currentSheet.getRange(currentRowNumber, statusColumnIndex + 1);
+
+    if (!cellToEdit.getValue()) {
+      cellToEdit.setValue(DEFAULT_STATUS_VALUE);
+    }
+  }
+}
